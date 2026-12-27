@@ -7,7 +7,7 @@ Working towards a stable, repeatable install process and image. This was done on
 
 **AI was used in building the bootable installer image. A local Qwen3.8 Flash Next model, no cloud model used**
 
-Most of this work was done from using work from others:  
+Most of this work was done using work from others:  
 https://github.com/harrisonvanderbyl/surface-pro-12-inch-linux  
 https://github.com/jglathe/linux_ms_dev_kit/wiki/Installing-with-the-new%E2%80%90ish-Resolute-(26.04)-Ubuntu-extended-image
 
