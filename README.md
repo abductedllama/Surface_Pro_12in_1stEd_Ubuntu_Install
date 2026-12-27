@@ -1,6 +1,10 @@
 # Surface Pro 12in 1st Edition Ubuntu Install - Snapdragon X1 (8 core)
 Working towards a stable, repeatable install process and image. This was done on the 16gb model 
 
+
+Device fingerprint for matching your hardware: DTB compatible
+`microsoft,surface-pro-12in` / `qcom,x1p42100`.
+
 <ins> **THIS IS EXPERIMENTAL. I AM NOT RESPONSIBLE FOR YOUR HARDWARE** </ins>
 
 <ins> **Work in progress , read through entire guide first** </ins>
@@ -11,11 +15,35 @@ Most of this work was done using work from others:
 https://github.com/harrisonvanderbyl/surface-pro-12-inch-linux  
 https://github.com/jglathe/linux_ms_dev_kit/wiki/Installing-with-the-new%E2%80%90ish-Resolute-(26.04)-Ubuntu-extended-image
 
+Image Download: https://dl.allama.xyz/sp12-ubuntu-v2.img
+
+## What works out of the box
+
+Verified on Surface Pro 12-inch (1st Edition), Snapdragon X1P42100, 16 GB.
+
+| Component | Status | Notes |
+|---|---|---|
+| Boot / GRUB | ✅ | Plain GPT + FAT32 stick; press Enter at the menu |
+| Display / GPU | ✅ | Native panel resolution, no tuning needed |
+| Touchscreen | ✅ | Works in GNOME out of the box |
+| Pen | ✅/⚠️ | Hover and inking work , Pen battery does not work (more can be read at harrisonvanderbyl repo)|
+| Surface Keyboard/Touchpad | ✅ | Usable from GRUB onward |
+| Wi-Fi | ✅ | ath12k/WCN7850; board.bin baked into the image |
+| Battery gauge | ✅ | Percentage shows in GNOME |
+| Audio | ⚠️ | Needs the WirePlumber fix at the bottom of this page |
+
 ## Prep & initial steps
 
 **DO NOT REBOOT AFTER INSTALLATION**
 
-Flash IMG to USB stick
+Download image:
+```
+curl -sO https://dl.allama.xyz/sp12-ubuntu-v2.img
+curl -sO https://dl.allama.xyz/sp12-ubuntu-v2.img.sha256
+sha256sum -c sp12-ubuntu-v2.img.sha256    # expect: OK
+```
+
+Write IMG to USB stick, I tested with Gnome's Disk Image writer to a 256gb sandisk 3.0 stick
 
 Launch "Ubuntu SP12" from GRUB
 
@@ -79,7 +107,7 @@ sudo cp -a /media/cdrom/board.bin /target/lib/firmware/ath12k/WCN7850/hw2.0/boar
 ```
 Now reboot the machine and you should be able to connect to wifi
 
-## Audio fix - CURRENTLY UNTESTED
+## Audio fix
 
 harrisonvanderbyl's fixaudio script SHOULD not be necessary for ubuntu 26.10 and does not fix the issues the audio has. The required video-capture enabled, causes the audio to not work and most things that use audio to freeze, hang or crash. The below should disable it as well as implement a fix for anything that attempts to re-negotiate the sound for a mono output.
 
@@ -88,6 +116,7 @@ Run each block one at a time:
 sudo apt update
 ```
 ```
+#upgrades pipewire stack
 sudo apt install pipewire pipewire-pulse wireplumber
 ```
 ```
@@ -115,5 +144,10 @@ C
 ```
 systemctl --user restart pipewire pipewire-pulse wireplumber
 ```
+Test to see "hardware.video-capture" change was written:
+```
+grep -i video-capture /etc/wireplumber/wireplumber.conf
+```
+
 Reboot.
 
