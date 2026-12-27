@@ -46,7 +46,7 @@ update-grub
 
 #validate the dtb was added 
 ```
-cat /boot/grub/grub.cfg | grep =i -B 10 dtb
+cat /boot/grub/grub.cfg | grep -i -B 10 dtb
 ```
 
 #leave chroot
