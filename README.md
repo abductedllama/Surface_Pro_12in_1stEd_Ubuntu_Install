@@ -1,13 +1,25 @@
-# Surface_Pro_12in_1stEd_Ubuntu_Install
-Working towards a stable, repeatable install process and image
+# Surface Pro 12in 1st Edition Ubuntu Install - Snapdragon X1 8 core
+Working towards a stable, repeatable install process and image. This was done on the 16gb model 
 
-THIS IS EXPERIMENTAL. I AM NOT RESPONSIBLE FOR YOUR HARDWARE
+<ins> **THIS IS EXPERIMENTAL. I AM NOT RESPONSIBLE FOR YOUR HARDWARE** </ins>
 
-Work in progress 
+<ins> **Work in progress , read through entire guide first** </ins>
+
+**AI was used in building the bootable installer image. A local Qwen3.8 Flash Next model, no cloud model used**
+
+Most of this work was done from using work from others:  
+https://github.com/harrisonvanderbyl/surface-pro-12-inch-linux  
+https://github.com/jglathe/linux_ms_dev_kit/wiki/Installing-with-the-new%E2%80%90ish-Resolute-(26.04)-Ubuntu-extended-image
+
+## Prep & initial steps
+
+** DO NOT REBOOT AFTER INSTALLATION **
 
 Flash IMG to USB stick
 
 Install as normal and wipe drive (unsure if this works with partitioned drive, I do not have windows on the machine)
+
+## Post install, before reboot. Copy DTB and /lib/ and set up for installed system
 
 #check for harrison.dtb, /lib/ and board.bin
 ```
@@ -62,5 +74,22 @@ for i in /dev /dev/pts /proc /sys /run; do sudo umount /target$i; done
 #fix wifi prior to first boot
 ```
 sudo cp -a /media/cdrom/board.bin /target/lib/firmware/ath12k/WCN7850/hw2.0/board.bin
+```
+Now reboot the machine and you should be able to connect to wifi
+
+## Audio fix - CURRENTLY UNTESTED
+
+harrisonvanderbyl's is not necessary for ubuntu 26.10 and does not fix the issues the audio has. The required video-capture enabled, causes the audio to not work and most things that use audio to freeze, hang or crash.
+
+```
+sudo cp /usr/share/wireplumber/wireplumber.conf /etc/wireplumber/wireplumber.conf
+sudo sed -i 's/hardware.video-capture = required/hardware.video-capture = disabled/' /etc/wireplumber/wireplumber.conf
+sudo mkdir -p /etc/wireplumber/wireplumber.conf.d && sudo tee /etc/wireplumber/wireplumber.conf.d/10-surface.conf <<'C'
+monitor.alsa.rules = [
+  { matches = [ { device.name = "alsa_card.platform-sound" } ]
+    actions = { update-props = { api.acp.auto-profile = true, api.acp.auto-port = true } } }
+]
+C
+systemctl --user restart pipewire pipewire-pulse wireplumber
 ```
 
