@@ -17,6 +17,8 @@ https://github.com/jglathe/linux_ms_dev_kit/wiki/Installing-with-the-new%E2%80%9
 
 Flash IMG to USB stick
 
+Launch "Ubuntu SP12" from GRUB
+
 Install as normal and wipe drive (unsure if this works with partitioned drive, I do not have windows on the machine)
 
 ## Post install, before reboot. Copy DTB and /lib/ and set up for installed system
