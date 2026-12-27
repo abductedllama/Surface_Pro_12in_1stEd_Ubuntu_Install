@@ -13,7 +13,7 @@ https://github.com/jglathe/linux_ms_dev_kit/wiki/Installing-with-the-new%E2%80%9
 
 ## Prep & initial steps
 
-** DO NOT REBOOT AFTER INSTALLATION **
+**DO NOT REBOOT AFTER INSTALLATION**
 
 Flash IMG to USB stick
 
