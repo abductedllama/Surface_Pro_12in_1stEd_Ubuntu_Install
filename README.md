@@ -54,7 +54,7 @@ cat /boot/grub/grub.cfg | grep -i -B 10 dtb
 exit
 ```
 
-#unmount
+#unmount (may have to run twice, because /dev will fail if /dev/pts still mounted)
 ```
 for i in /dev /dev/pts /proc /sys /run; do sudo umount /target$i; done
 ```
