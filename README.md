@@ -16,7 +16,7 @@ ls /media/cdrom
 
 #copy harrison lib to installed OS
 ```
-sudo cp -aT /media/cdrom/lib/ /target/usr/lib/
+cp -aT /media/cdrom/lib/ /target/usr/lib/
 ```
 
 #copy DTB to boot folder
