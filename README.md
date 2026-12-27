@@ -1,4 +1,4 @@
-# Surface Pro 12in 1st Edition Ubuntu Install - Snapdragon X1 8 core
+# Surface Pro 12in 1st Edition Ubuntu Install - Snapdragon X1 (8 core)
 Working towards a stable, repeatable install process and image. This was done on the 16gb model 
 
 <ins> **THIS IS EXPERIMENTAL. I AM NOT RESPONSIBLE FOR YOUR HARDWARE** </ins>
