@@ -79,17 +79,27 @@ Now reboot the machine and you should be able to connect to wifi
 
 ## Audio fix - CURRENTLY UNTESTED
 
-harrisonvanderbyl's is not necessary for ubuntu 26.10 and does not fix the issues the audio has. The required video-capture enabled, causes the audio to not work and most things that use audio to freeze, hang or crash.
+harrisonvanderbyl's fixaudio script SHOULD not be necessary for ubuntu 26.10 and does not fix the issues the audio has. The required video-capture enabled, causes the audio to not work and most things that use audio to freeze, hang or crash. The below should disable it as well as implement a fix for anything that attempts to re-negotiate the sound for a mono output.
 
 ```
 sudo cp /usr/share/wireplumber/wireplumber.conf /etc/wireplumber/wireplumber.conf
 sudo sed -i 's/hardware.video-capture = required/hardware.video-capture = disabled/' /etc/wireplumber/wireplumber.conf
-sudo mkdir -p /etc/wireplumber/wireplumber.conf.d && sudo tee /etc/wireplumber/wireplumber.conf.d/10-surface.conf <<'C'
+sudo mkdir -p /etc/wireplumber/wireplumber.conf.d
+sudo tee /etc/wireplumber/wireplumber.conf.d/10-surface.conf >/dev/null <<C
 monitor.alsa.rules = [
   { matches = [ { device.name = "alsa_card.platform-sound" } ]
-    actions = { update-props = { api.acp.auto-profile = true, api.acp.auto-port = true } } }
+    actions = {
+      update-props = {
+        api.acp.auto-profile = true
+        api.acp.auto-port = true
+        audio.position = "[ FL FR ]"
+      } } }
 ]
 C
 systemctl --user restart pipewire pipewire-pulse wireplumber
 ```
-
+Then test the audio:  
+```
+pw-play /usr/share/sounds/freedesktop/stereo/bell.oga   # returns in about half a second
+wpctl status                                            # real sink/source listed, '*' defaults on them
+```
